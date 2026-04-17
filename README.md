@@ -1,49 +1,60 @@
-# claude-skills
+# scaffold-claude-skills-repo
 
-A collection of custom skills for [Claude](https://claude.ai). Each skill teaches Claude a specific behaviour, workflow, or domain capability that you can install and invoke on demand.
-
----
-
-## What is a skill?
-
-A skill is a folder containing a `SKILL.md` file. When installed, Claude reads that file to understand how to behave when the skill is invoked — what steps to follow, what tools to use, what output to produce. Skills are a lightweight way to extend Claude without writing code.
+A prompt-based skill that scaffolds a public GitHub repository for a personal collection of Claude skills — folder structure, README, `.gitignore`, and an initial git commit. Ready to use in Claude or any other LLM.
 
 ---
 
-## How to install a skill
+## What it does
 
-1. **Download** — grab the `.skill` file for the skill you want from the [Releases](../../releases) page, or clone this repo and navigate to the skill folder directly.
-2. **Install** — open [claude.ai](https://claude.ai), go to **Settings → Skills**, and drag the `.skill` file into the skills panel (or use the upload button).
-3. **Use** — invoke the skill by name in any conversation (e.g. `/skill-name`).
+When you invoke this skill, the LLM will:
+
+1. Ask you for a repo name and target directory
+2. Create the folder structure (`README.md`, `.gitignore`, `skills/.gitkeep`)
+3. Write a README that covers what the repo is, how to install skills, and a contributing guide
+4. Write a `.gitignore` covering common OS and editor noise
+5. Run `git init` and make an initial commit
+6. Stop there — you handle the remote and push yourself
 
 ---
 
-## Skills index
+## Use cases
 
-| Skill | Description | Install |
-|-------|-------------|---------|
-| [scaffold-claude-skills-repo](skills/scaffold-claude-skills-repo/) | Scaffolds a public GitHub repo for a Claude skills collection (structure, README, .gitignore, initial commit) | — |
+- You're starting a personal library of Claude skills and want a clean, documented repo in one step
+- You want a consistent starting point for any skills collection without copying boilerplate by hand
+- You're teaching someone how to set up a Claude skills repo and want a repeatable process
+
+---
+
+## How to use
+
+### Claude (native skill)
+
+1. Download `SKILL.md` from this repo (or from [Releases](../../releases) if a `.skill` bundle is available)
+2. Open [claude.ai](https://claude.ai) → **Settings → Skills**
+3. Upload the file
+4. In any conversation, type `/scaffold-claude-skills-repo`
+
+### Any other LLM (ChatGPT, Gemini, Copilot, etc.)
+
+The skill is just a structured prompt — paste the contents of `SKILL.md` as a system prompt or custom instruction, then ask the model to run it.
+
+**ChatGPT:** Create a new GPT → paste `SKILL.md` into the system instructions  
+**Gemini / Copilot / other:** Open a new conversation, paste the full contents of `SKILL.md` at the top, then say "run the skill"
+
+No tooling required — it works anywhere you can supply a system prompt.
+
+---
+
+## Files
+
+| File | Purpose |
+|------|---------|
+| `SKILL.md` | The skill definition — instructions the LLM follows when invoked |
+| `README.md` | This file |
+| `.gitignore` | OS and editor noise |
 
 ---
 
 ## Contributing
 
-Contributions are welcome. To add a skill:
-
-1. Fork the repo and create a branch.
-2. Add a folder under `skills/` named after your skill (use lowercase kebab-case, e.g. `skills/my-skill/`).
-3. Inside the folder, create a `SKILL.md` that describes the skill's purpose, trigger phrase, and step-by-step behaviour Claude should follow.
-4. Add a `README.md` to the folder if the skill needs usage examples, configuration notes, or screenshots.
-5. Add a row to the skills index table above.
-6. Open a pull request.
-
-### Folder convention
-
-```
-skills/
-└── my-skill/
-    ├── SKILL.md      # required — the skill definition Claude reads
-    └── README.md     # recommended — human-readable usage guide
-```
-
-`SKILL.md` should be written as a clear instruction set for Claude, not as user-facing documentation. Think of it as a system prompt scoped to a single task.
+Issues and PRs welcome. If you improve the scaffolded output (different README structure, extra files, better `.gitignore` entries), open a PR against `SKILL.md`.

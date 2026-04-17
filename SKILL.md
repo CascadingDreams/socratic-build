@@ -2,11 +2,12 @@
 
 ## Trigger
 
-`/scaffold-claude-skills-repo`
+`/scaffold-claude-skills-repo`  
+Or: paste this file as a system prompt and say "run the skill".
 
 ## Purpose
 
-Scaffold a public GitHub repository for a personal collection of Claude skills — directory structure, README, and .gitignore — then initialise a local git repo and make an initial commit. Does **not** push; the user handles remote setup.
+Scaffold a public GitHub repository for a personal collection of Claude skills — directory structure, README, and `.gitignore` — then initialise a local git repo and make an initial commit. Does **not** push; the user handles remote setup.
 
 ## Behaviour
 
@@ -34,13 +35,12 @@ The README must include these sections in order:
 
 1. **H1 title** — the repo name
 2. **One-sentence description** — "A collection of custom skills for Claude. Each skill teaches Claude a specific behaviour, workflow, or domain capability that you can install and invoke on demand."
-3. **What is a skill?** — explain that a skill is a folder containing a `SKILL.md` file; when installed, Claude reads it to guide its behaviour for that task.
-4. **How to install a skill** — numbered steps:
-   - Download the `.skill` file from the Releases page, or clone the repo
-   - Open claude.ai → Settings → Skills, drag in the `.skill` file (or use the upload button)
-   - Invoke the skill by name in any conversation (e.g. `/skill-name`)
+3. **What is a skill?** — a folder containing a `SKILL.md` file; when installed, the LLM reads it to guide its behaviour for that task. Skills are portable — the same `SKILL.md` works as a native Claude skill or as a system prompt in any other LLM.
+4. **How to install a skill** — two sub-sections:
+   - *Claude (native):* download the `.skill` file from Releases (or clone the repo), open claude.ai → Settings → Skills, upload the file, then invoke by name (e.g. `/skill-name`)
+   - *Other LLMs:* paste the contents of `SKILL.md` as a system prompt or custom instruction in ChatGPT, Gemini, Copilot, etc.
 5. **Skills index** — a Markdown table with columns `Skill | Description | Install`; include one placeholder row `*(none yet)* | — | —`
-6. **Contributing** — explain the folder convention (`skills/skill-name/SKILL.md`), note that each skill folder should have its own README if it needs usage examples, and link to the PR flow (fork → branch → add folder → open PR)
+6. **Contributing** — folder convention (`skills/skill-name/SKILL.md`), each skill folder should have its own README for usage examples, PR flow: fork → branch → add folder → open PR
 
 Keep the tone practical and direct. No marketing language.
 
