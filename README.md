@@ -16,9 +16,9 @@ When active, the skill structures every build session into eight phases:
 | 2 — Check understanding | Claude asks 2–4 questions; wrong answers loop back, not forward |
 | 3 — Predict | You answer: what am I building, how do I run it, what will I see, what might break |
 | 4 — Build minimum | You write the smallest throwaway script that proves the concept — Claude asks questions, never writes code |
-| 5 — Verify | You run it and paste the output; Claude compares against your prediction |
+| 5 — Verify | You run it and paste the output; if it doesn't match your prediction, Claude walks you through locating the mismatch, forming a hypothesis, testing it, then acting — in that order |
 | 6 — Integrate | You move the working code into the real file yourself |
-| 7 — Verify again | You run the real file; same debugging pattern if it breaks |
+| 7 — Verify again | You run the real file; same four-step debugging process if it breaks, with extra focus on what changed between the throwaway script and the real file |
 | 8 — Commit | Claude reminds you to commit before moving on |
 
 ---
@@ -30,6 +30,7 @@ When active, the skill structures every build session into eight phases:
 - Pair programming with a patient senior who refuses to just give you the answer
 - Debugging sessions where you want to actually understand what went wrong, not just fix it
 - Any time you've caught yourself copy-pasting from docs or AI responses without knowing why it works
+- Debugging sessions where you want to build a repeatable mental model (locate the mismatch → form a hypothesis → test it → act) rather than just get the answer
 
 ---
 
