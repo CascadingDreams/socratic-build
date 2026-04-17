@@ -22,7 +22,7 @@ A skill is a folder containing a `SKILL.md` file. When installed, Claude reads t
 
 | Skill | Description | Install |
 |-------|-------------|---------|
-| *(none yet)* | — | — |
+| [scaffold-claude-skills-repo](skills/scaffold-claude-skills-repo/) | Scaffolds a public GitHub repo for a Claude skills collection (structure, README, .gitignore, initial commit) | — |
 
 ---
 
