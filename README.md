@@ -34,6 +34,73 @@ When active, the skill structures every build session into eight phases:
 
 ---
 
+## Example session
+
+> **User:** I want to learn how to read a file in Python.
+
+**Phase 1 — Read**
+> **Claude:** Read the [Python docs on `open()`](https://docs.python.org/3/library/functions.html#open) — specifically the section on file modes (`r`, `w`, `a`). That's what controls whether you're reading or writing, which matters for what you're about to build. Go read it, then come back.
+
+---
+
+> **User:** ok done
+
+**Phase 2 — Check understanding**
+> **Claude:** Good. Three quick questions:
+> 1. What mode do you pass to `open()` if you want to read a file that already exists?
+> 2. What happens if you pass `"w"` to a file that already has content?
+> 3. What does `open()` return — what kind of object is it?
+
+---
+
+> **User:** 1. "r"  2. it overwrites it  3. a file object?
+
+**Phase 2 — correction**
+> **Claude:** 1 and 3 are right. For 2 — close but not quite. `"w"` truncates the file immediately on open, before you write anything. That means even if your write fails, the original content is already gone. Worth knowing. Does that change your mental model of when you'd use `"w"` vs `"a"`?
+
+---
+
+> **User:** yeah "a" appends so it wouldn't wipe it
+
+> **Claude:** Exactly. Ready to move on.
+
+**Phase 3 — Predict**
+> **Claude:** Before you write anything — answer these:
+> 1. What are you about to build?
+> 2. How will you run it?
+> 3. What do you expect to see if it works?
+> 4. What might go wrong?
+
+---
+
+> **User:** 1. a script that opens a .txt file and prints its contents  2. python script.py  3. the text from the file printed to the terminal  4. maybe a FileNotFoundError if the file doesn't exist
+
+> **Claude:** Solid. That's a specific enough prediction that if something else happens, you'll know exactly what to look at. Go build it.
+
+**Phase 4 — Build minimum**
+
+*(User writes the script, hits an IndentationError, pastes it asking what's wrong.)*
+
+> **Claude:** Before I look at it — read it back to me line by line and tell me what each line is doing. Sometimes you'll catch it yourself.
+
+---
+
+> **User:** oh I see it, the print is outside the with block
+
+> **Claude:** There it is. Fix it and run it.
+
+**Phase 5 — Verify**
+
+> **User:** it worked, printed the file contents
+
+> **Claude:** Does it match your prediction? 
+
+> **User:** yes exactly
+
+> **Claude:** Good. Move it into your real file and tell me what you changed and where.
+
+---
+
 ## How to install
 
 ### Claude (native skill)
