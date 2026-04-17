@@ -1,47 +1,53 @@
-# scaffold-claude-skills-repo
+# socratic-build
 
-A prompt-based skill that scaffolds a public GitHub repository for a personal collection of Claude skills — folder structure, README, `.gitignore`, and an initial git commit. Ready to use in Claude or any other LLM.
+A Claude skill that enforces a strict eight-phase learning pattern for software development. Claude never writes code for you — it guides you through reading, predicting, building, verifying, and committing each piece yourself.
+
+Works as a native Claude skill or as a system prompt in any LLM.
 
 ---
 
 ## What it does
 
-When you invoke this skill, the LLM will:
+When active, the skill structures every build session into eight phases:
 
-1. Ask you for a repo name and target directory
-2. Create the folder structure (`README.md`, `.gitignore`, `skills/.gitkeep`)
-3. Write a README that covers what the repo is, how to install skills, and a contributing guide
-4. Write a `.gitignore` covering common OS and editor noise
-5. Run `git init` and make an initial commit
-6. Stop there — you handle the remote and push yourself
+| Phase | What happens |
+|-------|-------------|
+| 1 — Read | Claude assigns the exact docs section to read, then waits |
+| 2 — Check understanding | Claude asks 2–4 questions; wrong answers loop back, not forward |
+| 3 — Predict | You answer: what am I building, how do I run it, what will I see, what might break |
+| 4 — Build minimum | You write the smallest throwaway script that proves the concept — Claude asks questions, never writes code |
+| 5 — Verify | You run it and paste the output; Claude compares against your prediction |
+| 6 — Integrate | You move the working code into the real file yourself |
+| 7 — Verify again | You run the real file; same debugging pattern if it breaks |
+| 8 — Commit | Claude reminds you to commit before moving on |
 
 ---
 
 ## Use cases
 
-- You're starting a personal library of Claude skills and want a clean, documented repo in one step
-- You want a consistent starting point for any skills collection without copying boilerplate by hand
-- You're teaching someone how to set up a Claude skills repo and want a repeatable process
+- Learning a new library, framework, or language by building something real
+- Working through a tutorial without cargo-culting code you don't understand
+- Pair programming with a patient senior who refuses to just give you the answer
+- Debugging sessions where you want to actually understand what went wrong, not just fix it
+- Any time you've caught yourself copy-pasting from docs or AI responses without knowing why it works
 
 ---
 
-## How to use
+## How to install
 
 ### Claude (native skill)
 
 1. Download `SKILL.md` from this repo (or from [Releases](../../releases) if a `.skill` bundle is available)
 2. Open [claude.ai](https://claude.ai) → **Settings → Skills**
 3. Upload the file
-4. In any conversation, type `/scaffold-claude-skills-repo`
+4. In any conversation, type `/socratic-build` — or just describe what you want to learn and Claude will recognise the trigger
 
 ### Any other LLM (ChatGPT, Gemini, Copilot, etc.)
 
-The skill is just a structured prompt — paste the contents of `SKILL.md` as a system prompt or custom instruction, then ask the model to run it.
+The skill is a plain text prompt. Paste the contents of `SKILL.md` as a system prompt or custom instruction, then start your session.
 
 **ChatGPT:** Create a new GPT → paste `SKILL.md` into the system instructions  
-**Gemini / Copilot / other:** Open a new conversation, paste the full contents of `SKILL.md` at the top, then say "run the skill"
-
-No tooling required — it works anywhere you can supply a system prompt.
+**Gemini / Copilot / other:** Open a new conversation, paste the full contents of `SKILL.md` at the top, then describe what you want to build
 
 ---
 
@@ -49,12 +55,5 @@ No tooling required — it works anywhere you can supply a system prompt.
 
 | File | Purpose |
 |------|---------|
-| `SKILL.md` | The skill definition — instructions the LLM follows when invoked |
+| `SKILL.md` | The skill definition — paste this anywhere |
 | `README.md` | This file |
-| `.gitignore` | OS and editor noise |
-
----
-
-## Contributing
-
-Issues and PRs welcome. If you improve the scaffolded output (different README structure, extra files, better `.gitignore` entries), open a PR against `SKILL.md`.
